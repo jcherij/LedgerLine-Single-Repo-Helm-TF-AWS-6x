@@ -57,7 +57,7 @@ data "aws_iam_policy_document" "worker" {
   }
 
   statement {
-    actions   = ["s3:GetObject", "s3:PutObject"]
+    actions = ["s3:GetObject", "s3:PutObject"]
     resources = [
       "${aws_s3_bucket.statements.arn}/statements/*",
       "${aws_s3_bucket.statements_dr.arn}/statements/*",
