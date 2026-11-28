@@ -8,8 +8,11 @@ terraform {
     }
   }
 
-  # Bucket, key and region are supplied at init: terraform init -backend-config=environments/production.backend.hcl
   backend "s3" {
+    bucket       = "meridian-terraform-state-production"
+    key          = "ledgerline/production.tfstate"
+    region       = "eu-central-1"
+    kms_key_id   = "alias/terraform-state"
     encrypt      = true
     use_lockfile = true
   }

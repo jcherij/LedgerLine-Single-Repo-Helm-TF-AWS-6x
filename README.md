@@ -6,15 +6,13 @@ Design and standards for this service are kept in Confluence (Finance space). De
 
 Terraform targets the AWS provider 6.x (`~> 6.0`). The disaster-recovery bucket and key set their region on the resource (`region = var.dr_region`), using the provider's resource-level region support; there is no aliased provider.
 
-Everything the service owns is defined in this repository. It runs on the platform team's VPC and EKS cluster, which are passed in as variables.
+Everything the service owns is defined in this repository. It runs on the platform team's VPC and EKS cluster, whose IDs are set as variable defaults.
 
 ## Layout
 
 ```
 terraform/                     AWS: ledger database, payments queue, statements storage, keys, IAM, images, certificate
-  environments/production.tfvars
 helm/ledgerline/               Kubernetes: API, worker, idempotency cache and their policies
-  values-production.yaml
 .github/workflows/validate.yml terraform validate, helm lint, Kubernetes schema check
 ```
 
@@ -45,10 +43,9 @@ helm/ledgerline/               Kubernetes: API, worker, idempotency cache and th
 
 ```
 cd terraform
-terraform init -backend-config=environments/production.backend.hcl
-terraform apply -var-file=environments/production.tfvars
+terraform init
+terraform apply
 
-# Copy the Terraform outputs into helm/ledgerline/values-production.yaml, then:
-helm upgrade --install ledgerline helm/ledgerline \
-  -n ledgerline --create-namespace -f helm/ledgerline/values-production.yaml
+# values.yaml holds the production values, including the Terraform outputs
+helm upgrade --install ledgerline helm/ledgerline -n ledgerline --create-namespace
 ```
